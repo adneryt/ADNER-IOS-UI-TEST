@@ -1,0 +1,57 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>ADNER UI TEST</title>
+<style>
+body {
+    background: #10141e;
+    color: white;
+    font-family: Arial, sans-serif;
+    padding: 20px;
+}
+#catalog {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+}
+.card {
+    min-width: 130px;
+    padding: 25px;
+    background: #263449;
+    color: white;
+    border: 1px solid #64748b;
+    border-radius: 12px;
+}
+button { padding: 12px; margin: 5px; }
+</style>
+</head>
+<body>
+<h1>ADNER UI TEST</h1>
+<button onclick="render(0)">Catalogo vacio</button>
+<button onclick="render(5)">Cargar datos de prueba</button>
+<p id="status"></p>
+<div id="catalog"></div>
+<p id="selection"></p>
+<script>
+function render(count) {
+    const catalog = document.getElementById('catalog');
+    catalog.replaceChildren();
+    document.getElementById('selection').textContent = '';
+    for (let i = 0; i < count; i++) {
+        const card = document.createElement('button');
+        card.className = 'card';
+        card.textContent = 'Elemento ' + (i + 1);
+        card.onclick = () => {
+            document.getElementById('selection').textContent =
+                'Seleccionado: ' + (i + 1);
+        };
+        catalog.append(card);
+    }
+    document.getElementById('status').textContent =
+        'Elementos disponibles: ' + count;
+}
+render(0);
+</script>
+</body>
+</html>

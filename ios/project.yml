@@ -1,0 +1,16 @@
+name: ADNERUITest
+options:
+  deploymentTarget:
+    iOS: "16.0"
+targets:
+  ADNERUITest:
+    type: application
+    platform: iOS
+    sources:
+      - ADNERUITest
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.adneryt.uitest
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: ADNER UI TEST
+        SWIFT_VERSION: "5.0"
